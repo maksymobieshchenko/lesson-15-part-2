@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Відгуки Клієнтів</title>
+    <style>
+        /* Базове обнулення та шрифти */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 60px 20px;
+        }
+
+        /* Контейнер секції */
+        .testimonials-section {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        /* Флекс-сітка для 3-х карток */
+        .testimonials-grid {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            justify-content: space-between;
+        }
+
+        /* Стилі для картки відгуку */
+        .testimonial-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 35px 25px;
+            flex: 1; /* Рівномірний розподіл ширини */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            
+            /* Плавний перехід для ховеру */
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        /* Ефект при наведенні (Hover) */
+        .testimonial-card:hover {
+            transform: translateY(-12px); /* Піднімається вгору */
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12); /* Тінь стає глибшою */
+            border-color: #3498db;
+        }
+
+        /* Кругле фото клієнта */
+        .client-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid #f0f4f8;
+            transition: border-color 0.3s ease;
+        }
+
+        .testimonial-card:hover .client-avatar {
+            border-color: #3498db; /* Підсвітка рамки фото при ховері */
+        }
+
+        /* Ім'я клієнта */
+        .client-name {
+            font-size: 1.25rem;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* Зірочки рейтингу */
+        .rating-stars {
+            color: #ffca28; /* Золотий колір зірок */
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* Текст відгуку */
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: #627d98;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Кавичка-декор на бекграунді (опціонально для краси) */
+        .testimonial-text::before {
+            content: "“";
+            font-size: 3rem;
+            color: #e2e8f0;
+            line-height: 0;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Адаптивність для мобільних пристроїв */
+        @media (max-width: 992px) {
+            .testimonials-grid {
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .testimonials-grid {
+                flex-direction: column; /* Перебудова карток у вертикальний ряд */
+                gap: 25px;
+            }
+            
+            .testimonial-card {
+                flex: none;
+                width: 100%;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="testimonials-section">
+        <h2 class="section-title">Відгуки наших клієнтів</h2>
+        
+        <div class="testimonials-grid">
+            
+            <!-- Картка 1 -->
+            <div class="testimonial-card">
+                <img src="https://picsum.photos/id/64/150/150" alt="Олена Коваленко" class="client-avatar">
+                <h4 class="client-name">Олена Коваленко</h4>
+                <div class="rating-stars">★★★★★</div>
+                <p class="testimonial-text">Неймовірний сервіс! Результат перевершив усі мої очікування. Команда дуже професійна, виконали роботу на тиждень раніше запланованого дедлайну.</p>
+            </div>
+
+            <!-- Картка 2 -->
+            <div class="testimonial-card">
+                <img src="https://picsum.photos/id/91/150/150" alt="Максим Кравченко" class="client-avatar">
+                <h4 class="client-name">Максим Кравченко</h4>
+                <div class="rating-stars">★★★★★</div>
+                <p class="testimonial-text">Шукав надійних партнерів для довгострокового проекту і не помилився. Підтримка 24/7, чітка комунікація та абсолютна прозорість на кожному етапі.</p>
+            </div>
+
+            <!-- Картка 3 -->
+            <div class="testimonial-card">
+                <img src="https://picsum.photos/id/338/150/150" alt="Ірина Мельник" class="client-avatar">
+                <h4 class="client-name">Ірина Мельник</h4>
+                <div class="rating-stars">★★★★☆</div>
+                <p class="testimonial-text">Продукт дуже зручний та інтуїтивно зрозумілий. Були невеликі питання під час першого налаштування, але менеджер миттєво допоміг усе вирішити. Рекомендую!</p>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>
